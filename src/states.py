@@ -125,7 +125,7 @@ class State:
 
         return self._thread_positions[thread_id]
 
-    def token_at_thread_id(
+    def get_token_at_thread_id(
         self,
         thread_id: ThreadId,
     ):
@@ -193,6 +193,20 @@ class State:
             del self._thread_positions[thread_id]
 
         return self
+
+    def reverse_thread(self, thread_id: ThreadId):
+
+        if not self.running_thread(thread_id):
+
+            return None
+
+        old_thread_position = self.get_thread_position(thread_id)
+
+        if old_thread_position is None:
+
+            return None
+
+        return self.set_thread_position(thread_id, old_thread_position - 1)
 
     def set_thread_position(
         self,

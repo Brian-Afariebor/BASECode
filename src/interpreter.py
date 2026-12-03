@@ -172,7 +172,7 @@ class Interpreter(ABC):
         thread_id: ThreadId,
     ) -> Self | NoReturn:
 
-        token = self._state.token_at_thread_id(thread_id)
+        token = self._state.get_token_at_thread_id(thread_id)
 
         if token is None:
 

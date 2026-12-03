@@ -41,7 +41,7 @@ def set_variable(
 
         raise EndOfCodeError("Missing variable assignment token")
 
-    variable_token = state.token_at_thread_id(thread_id)
+    variable_token = state.get_token_at_thread_id(thread_id)
 
     # NOTE - This should never happen
     if variable_token is None:

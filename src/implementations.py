@@ -2,6 +2,7 @@ from basecode_io import FUNCTION_MAPPINGS as IO_FUNCTIONS
 from basecode_math import FUNCTION_MAPPINGS as MATH_FUNCTIONS
 from errors import BASECodeRuntimeError
 from interpreter import Interpreter
+from labels import FUNCTION_MAPPINGS as LABEL_FUNCTIONS
 from states import ThreadId
 from token_types import Type
 from variables import FUNCTION_MAPPINGS as VARIABLE_FUNCTIONS
@@ -18,8 +19,12 @@ def register_all() -> None:
         Interpreter.register(implementation, function_type)
 
     for implementation, function_type in IO_FUNCTIONS:
-    
-            Interpreter.register(implementation, function_type)
+
+        Interpreter.register(implementation, function_type)
+
+    for implementation, function_type in LABEL_FUNCTIONS:
+
+        Interpreter.register(implementation, function_type)
 
     Interpreter.register(end, Type.END)
 

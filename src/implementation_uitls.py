@@ -40,7 +40,7 @@ def get_self(
             interpreter: Interpreter,
         ):
 
-            self = interpreter.state.token_at_thread_id(thread_id)
+            self = interpreter.state.get_token_at_thread_id(thread_id)
 
             if self is None:
 

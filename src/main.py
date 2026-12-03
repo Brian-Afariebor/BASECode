@@ -5,7 +5,7 @@ from linker import LinkedCode
 from mappings import register_all
 from parser import Parser
 
-
+ 
 def main():
 
     register_all()

@@ -126,7 +126,7 @@ def jump(
 
     if not isinstance(new_position, Integer):
 
-        raise PositionError(f"Invalid jump position {new_position}")
+        raise PositionError(f"Invalid jump position '{new_position}'")
 
     # NOTE - We have to acount for the interpreter auto step
     new_position -= 1
@@ -135,11 +135,37 @@ def jump(
 
     if new_state is None:
 
-        raise PositionError(f"Invalid jump position {new_position}")
+        raise PositionError(f"Invalid jump position '{new_position}'")
+
+
+def function_return(
+    thread_id: ThreadId,
+    interpreter: Interpreter,
+):
+
+    state = interpreter.state
+
+    return_position = state.pop_from_stack()
+
+    if not isinstance(return_position, Integer):
+
+        raise PositionError(f"Invalid return position '{return_position}'")
+
+    interpreter.step_and_run_thread(thread_id)
+
+    # NOTE - We must account for the interpreter auto step
+    return_position -= 1
+
+    new_state = state.set_thread_position(thread_id, return_position)
+
+    if new_state is None:
+
+        raise PositionError(f"Invalid jump position '{return_position}'")
 
 
 FUNCTION_MAPPINGS = [
     (function, Type.FUNCTION),
     (main, Type.MAIN),
     (jump, Type.JUMP),
+    (function_return, Type.RETURN),
 ]
